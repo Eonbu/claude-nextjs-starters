@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Claude Code 백업 파일과 작업 계획
+.claude/**/*.backup
+.claude/plans/
