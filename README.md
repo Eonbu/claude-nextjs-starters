@@ -91,6 +91,7 @@ npx shadcn@latest add popover
 - `AlertDialogAction`은 눌러도 창이 닫히지 않으므로 열림 상태를 직접 제어합니다.
 
 `dialog.tsx`와 `sheet.tsx`의 "Close"는 "닫기"로 바꿔 두었습니다. `--overwrite`로 다시 받으면 되돌아갑니다.
+`pagination.tsx`의 `PaginationLink`는 링크로 읽히도록 `<a>`에 `buttonVariants`를 적용하게 고쳤습니다. 이것도 `--overwrite`를 하면 되돌아갑니다.
 `Spinner`, `Pagination`, `Breadcrumb`의 영어 라벨은 사용할 때 `aria-label`(Pagination은 `text`도)로 덮어씁니다.
 
 ## 사이트 정보와 테마

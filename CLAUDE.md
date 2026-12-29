@@ -55,7 +55,7 @@ Next.js 16 App Router, Tailwind CSS 4, shadcn/ui로 만든 스타터킷입니다
 - 링크를 버튼처럼 보이게 할 때는 `<Link className={buttonVariants()}>`를 씁니다.
 - `Select`에서 선택값의 라벨을 표시하려면 `items`를 지정합니다.
 - `AlertDialogAction`은 눌러도 닫히지 않으므로 열림 상태를 직접 제어합니다.
-- `dialog.tsx`, `sheet.tsx`의 "Close"는 "닫기"로 수정되어 있어 `shadcn add --overwrite`를 하면 되돌아갑니다. `Spinner`, `Pagination`, `Breadcrumb`의 영어 라벨은 사용하는 쪽에서 `aria-label`(Pagination은 `text`도)로 덮어씁니다.
+- `dialog.tsx`, `sheet.tsx`의 "Close"는 "닫기"로 수정되어 있어 `shadcn add --overwrite`를 하면 되돌아갑니다. `pagination.tsx`의 `PaginationLink`도 `role="button"`이 붙지 않게 `<a>`로 고쳐 두었습니다. `Spinner`, `Pagination`, `Breadcrumb`의 영어 라벨은 사용하는 쪽에서 `aria-label`(Pagination은 `text`도)로 덮어씁니다.
 
 ### Hook과 유틸리티
 
