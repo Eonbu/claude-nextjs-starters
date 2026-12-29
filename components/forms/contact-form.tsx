@@ -63,10 +63,16 @@ export function ContactForm() {
               <Input
                 {...field}
                 id="contact-name"
+                aria-describedby={
+                  fieldState.invalid ? "contact-name-error" : undefined
+                }
                 autoComplete="name"
                 aria-invalid={fieldState.invalid}
               />
-              <FieldError errors={[fieldState.error]} />
+              <FieldError
+                id="contact-name-error"
+                errors={[fieldState.error]}
+              />
             </Field>
           )}
         />
@@ -79,11 +85,17 @@ export function ContactForm() {
               <Input
                 {...field}
                 id="contact-email"
+                aria-describedby={
+                  fieldState.invalid ? "contact-email-error" : undefined
+                }
                 type="email"
                 autoComplete="email"
                 aria-invalid={fieldState.invalid}
               />
-              <FieldError errors={[fieldState.error]} />
+              <FieldError
+                id="contact-email-error"
+                errors={[fieldState.error]}
+              />
             </Field>
           )}
         />
@@ -102,6 +114,9 @@ export function ContactForm() {
                 <SelectTrigger
                   ref={field.ref}
                   id="contact-category"
+                  aria-describedby={
+                    fieldState.invalid ? "contact-category-error" : undefined
+                  }
                   className="w-full"
                   onBlur={field.onBlur}
                   aria-invalid={fieldState.invalid}
@@ -116,7 +131,10 @@ export function ContactForm() {
                   ))}
                 </SelectContent>
               </Select>
-              <FieldError errors={[fieldState.error]} />
+              <FieldError
+                id="contact-category-error"
+                errors={[fieldState.error]}
+              />
             </Field>
           )}
         />
@@ -129,11 +147,21 @@ export function ContactForm() {
               <Textarea
                 {...field}
                 id="contact-message"
+                aria-describedby={
+                  fieldState.invalid
+                    ? "contact-message-description contact-message-error"
+                    : "contact-message-description"
+                }
                 rows={5}
                 aria-invalid={fieldState.invalid}
               />
-              <FieldDescription>10자 이상 500자 이하</FieldDescription>
-              <FieldError errors={[fieldState.error]} />
+              <FieldDescription id="contact-message-description">
+                10자 이상 500자 이하
+              </FieldDescription>
+              <FieldError
+                id="contact-message-error"
+                errors={[fieldState.error]}
+              />
             </Field>
           )}
         />
@@ -145,6 +173,11 @@ export function ContactForm() {
               <Checkbox
                 inputRef={field.ref}
                 id="contact-agree"
+                aria-describedby={
+                  fieldState.invalid
+                    ? "contact-agree-description contact-agree-error"
+                    : "contact-agree-description"
+                }
                 name={field.name}
                 checked={field.value}
                 onCheckedChange={field.onChange}
@@ -155,10 +188,13 @@ export function ContactForm() {
                 <FieldLabel htmlFor="contact-agree">
                   개인정보 수집에 동의합니다.
                 </FieldLabel>
-                <FieldDescription>
+                <FieldDescription id="contact-agree-description">
                   데모 화면이라 입력한 정보는 저장되지 않습니다.
                 </FieldDescription>
-                <FieldError errors={[fieldState.error]} />
+                <FieldError
+                  id="contact-agree-error"
+                  errors={[fieldState.error]}
+                />
               </FieldContent>
             </Field>
           )}
