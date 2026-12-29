@@ -20,6 +20,10 @@ npx tsc --noEmit # 타입 검사
 
 `LayoutProps` 같은 전역 라우트 타입은 `.next/`에 생성됩니다. 새로 받은 저장소에서는 `npx next typegen`(또는 build, dev)을 먼저 실행해야 타입 검사가 통과합니다.
 
+## 코드 리뷰
+
+코드 구현(기능 추가, 버그 수정, 리팩터링)을 마치면 완료를 보고하기 전에 `code-reviewer` 서브에이전트(`.claude/agents/code-reviewer.md`)를 실행합니다. 사용자가 따로 요청하지 않아도 실행합니다. 리뷰어는 읽기 전용이라 `git diff`를 볼 수 없으므로 변경 파일 목록과 변경 목적을 함께 전달합니다. 문서만 바꾼 경우에는 생략합니다.
+
 ## 구조
 
 Next.js 16 App Router, Tailwind CSS 4, shadcn/ui로 만든 스타터킷입니다. 자세한 사용법은 `README.md`에 있습니다.
