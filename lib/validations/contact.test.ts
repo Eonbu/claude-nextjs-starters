@@ -18,6 +18,12 @@ function accepts(field: keyof typeof validValues, value: unknown) {
 
 const text = (length: number) => "가".repeat(length);
 
+// 전체 길이가 length인 올바른 형식의 이메일을 만듭니다.
+const emailOfLength = (length: number) => {
+  const domain = "@example.com";
+  return "a".repeat(length - domain.length) + domain;
+};
+
 describe("이름 (2~30자)", () => {
   it.each([2, 3, 29, 30])("%i자는 통과한다", (length) => {
     expect(accepts("name", text(length))).toBe(true);
@@ -33,6 +39,10 @@ describe("이름 (2~30자)", () => {
   ])("%s하면 실패한다", (_, value) => {
     expect(accepts("name", value)).toBe(false);
   });
+
+  it("앞뒤 공백을 빼고 2자면 통과한다", () => {
+    expect(accepts("name", "  홍길  ")).toBe(true);
+  });
 });
 
 describe("문의 내용 (10~500자)", () => {
@@ -43,9 +53,28 @@ describe("문의 내용 (10~500자)", () => {
   it.each([0, 9, 501])("%i자는 실패한다", (length) => {
     expect(accepts("message", text(length))).toBe(false);
   });
+
+  it.each([
+    ["공백만 입력", " ".repeat(10)],
+    ["앞뒤 공백을 빼면 9자", `  ${text(9)}  `],
+  ])("%s하면 실패한다", (_, value) => {
+    expect(accepts("message", value)).toBe(false);
+  });
+
+  it("앞뒤 공백을 빼고 10자면 통과한다", () => {
+    expect(accepts("message", `  ${text(10)}  `)).toBe(true);
+  });
 });
 
 describe("이메일", () => {
+  it.each([253, 254])("%i자는 통과한다", (length) => {
+    expect(accepts("email", emailOfLength(length))).toBe(true);
+  });
+
+  it("255자는 실패한다", () => {
+    expect(accepts("email", emailOfLength(255))).toBe(false);
+  });
+
   it("올바른 형식은 통과한다", () => {
     expect(accepts("email", "user@example.com")).toBe(true);
   });
@@ -68,6 +97,24 @@ describe("문의 유형", () => {
 
   it("목록에 없는 값은 실패한다", () => {
     expect(accepts("category", "other")).toBe(false);
+  });
+});
+
+describe("입력 형태", () => {
+  it.each(Object.keys(validValues) as (keyof typeof validValues)[])(
+    "%s 필드가 없으면 실패한다",
+    (field) => {
+      expect(accepts(field, undefined)).toBe(false);
+    },
+  );
+
+  it.each([
+    ["name", 123],
+    ["email", null],
+    ["message", ["문의"]],
+    ["agree", "true"],
+  ] as const)("%s의 타입이 다르면 실패한다", (field, value) => {
+    expect(accepts(field, value)).toBe(false);
   });
 });
 

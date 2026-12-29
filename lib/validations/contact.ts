@@ -13,7 +13,9 @@ export const contactSchema = z.object({
     .trim()
     .min(2, "이름은 2자 이상 입력해 주세요.")
     .max(30, "이름은 30자 이하로 입력해 주세요."),
-  email: z.email("올바른 이메일 주소를 입력해 주세요."),
+  email: z
+    .email("올바른 이메일 주소를 입력해 주세요.")
+    .max(254, "이메일은 254자 이하로 입력해 주세요."),
   category: z.enum(
     contactCategories.map((category) => category.value),
     "문의 유형을 선택해 주세요.",
