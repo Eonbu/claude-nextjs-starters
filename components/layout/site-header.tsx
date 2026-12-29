@@ -21,7 +21,9 @@ export function SiteHeader() {
         </div>
         <div className="flex items-center gap-1">
           <ThemeToggle />
-          <MobileNav />
+          <Suspense fallback={<div className="size-8 md:hidden" />}>
+            <MobileNav />
+          </Suspense>
         </div>
       </Container>
     </header>
